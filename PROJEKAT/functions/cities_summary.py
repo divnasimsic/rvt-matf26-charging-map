@@ -6,8 +6,8 @@ def build_cities_list(chargers):
     counts = Counter()
     for ch in chargers:
         raw = ch.get("city") or ch.get("townRaw") or ch.get("town") or ""
-        key = normalize_town(raw) or "Nepoznato"
-        label = display_city_from_key(key)
+        key = normalize_town(raw)
+        label = display_city_from_key(key) or "Nepoznato"
         counts[label] += 1
 
     # Sortira prvo po broju punjača opadajuće, pa abecedno.

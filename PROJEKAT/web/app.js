@@ -10,14 +10,14 @@ const townInput = document.querySelector("#town");
 const renderCityOptions = (cities, selectedCity = "") => {
   if (!citySelect) return;
 
-  const selectedKey = selected.trim().toLowerCase();
-  selectedCity.innerHTML = '<option value="">Izaberi grad...</option>';
+  const selectedKey = String(selectedCity || "").trim().toLowerCase();
+  citySelect.innerHTML = '<option value="">Izaberi grad...</option>';
 
-  for (const item of cities) {
+  for (const item of cities || []) {
     const option = document.createElement("option");
     option.value = item.city;
     option.textContent = item.city;
-    option.selected = item.city.toLowerCase() == selectedKey;
+    option.selected = String(item.city || "").toLowerCase() === selectedKey;
     citySelect.appendChild(option);
   }
 };
