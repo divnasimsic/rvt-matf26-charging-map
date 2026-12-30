@@ -7,7 +7,6 @@ from functions.towns import(
     normalize_town
 )
 
-# lista većih gradova u Srbiji (lat, lon) 
 MAJOR_CITIES_SRB = {
     "Beograd": (44.8176, 20.4633),
     "Novi Sad": (45.2671, 19.8335),
@@ -98,7 +97,7 @@ def enrich_chargers_with_city(chargers, cities=MAJOR_CITIES_SRB):
     result = []
     for ch in chargers:
         item = dict(ch)
-        resolved = resolve_city(item, cities=cities)#city for one charger
+        resolved = resolve_city(item, cities=cities)
         item["city"] = resolved
         result.append(item)
     return result
